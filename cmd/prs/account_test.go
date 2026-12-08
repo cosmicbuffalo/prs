@@ -274,14 +274,14 @@ func TestMatchAccountPin(t *testing.T) {
 
 func TestParseRemoteURL(t *testing.T) {
 	cases := map[string]string{
-		"git@github.com:PayPal-Braintree/snowglobe.git": "PayPal-Braintree/snowglobe",
-		"git@github-work:owner/name":                    "owner/name",
-		"ssh://git@github.com/owner/name.git":           "owner/name",
-		"https://github.com/owner/name":                 "owner/name",
-		"https://github.com/owner/name.git/":            "owner/name",
-		"/local/path/repo":                              "",
-		"https://github.com/owner":                      "",
-		"":                                              "",
+		"git@github.com:some-org/some-repo.git": "some-org/some-repo",
+		"git@github-work:owner/name":            "owner/name",
+		"ssh://git@github.com/owner/name.git":   "owner/name",
+		"https://github.com/owner/name":         "owner/name",
+		"https://github.com/owner/name.git/":    "owner/name",
+		"/local/path/repo":                      "",
+		"https://github.com/owner":              "",
+		"":                                      "",
 	}
 	for url, want := range cases {
 		got, ok := parseRemoteURL(url)
